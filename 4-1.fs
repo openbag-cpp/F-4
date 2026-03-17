@@ -49,6 +49,15 @@ let rec mapTree inputTree subFun =
         let newRight = mapTree rightNode subFun
         Node (newData, newLeft, newRight)
 
+let rec printTreeForm inputString inputTree = 
+    match inputTree with
+    | NULL -> ()
+    | Node(data, leftNode, rightNode) -> 
+        printTreeForm(inputString + "   ") rightNode
+        printfn "%s%A" inputString data
+        printTreeForm(inputString + "   ") leftNode
+
+
 [<EntryPoint>]
 let main args = 
     
@@ -72,7 +81,9 @@ let main args =
     printf "Вывод в отсортированном виде : "
     printSorted firstTree
     printfn ""
-
+    
+    printfn "Вывод в виде дерева" 
+    printTreeForm "" firstTree
     let rec floatNum () = 
         printfn "Введите число для деления элементов дерева"
         let num = Console.ReadLine() 
@@ -91,4 +102,8 @@ let main args =
 
     printf "Вывод в отсортированном виде : "
     printSorted resultTree 
+    printfn ""
+    printfn "Вывод в виде дерева" 
+    printTreeForm "" resultTree
+
     0

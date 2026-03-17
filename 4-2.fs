@@ -14,13 +14,19 @@ let rec insert inputTree inputValue =
             Node(value, left, insert right inputValue) 
         else 
             inputTree
-        
+let rnd = Random()     
+
+let makeRandomString length =
+    Array.init length (fun _ -> char (rnd.Next(97, 123))) // Диапазон [97, 123)
+    |> String
 let rec makeBinTree inputTree nodesCount = 
     match nodesCount with
     | 0 -> inputTree
     | _ ->
-        printf "Введите строку : "
-        let newValue = Console.ReadLine()
+        // printf "Введите строку : "
+        // let newValue = Console.ReadLine()
+        let randLength = rnd.Next(1, 5)
+        let newValue = makeRandomString randLength
         let tempTree = insert inputTree newValue
         makeBinTree tempTree (nodesCount - 1)
 
@@ -46,6 +52,14 @@ let rec foldTree inputTree  =
     | Node (data : string, leftNode, rightNode) -> 
         data.Length + foldTree leftNode + foldTree rightNode
 
+let rec printTreeForm inputString inputTree = 
+    match inputTree with
+    | NULL -> ()
+    | Node(data, leftNode, rightNode) -> 
+        printTreeForm(inputString + "   ") rightNode
+        printfn "%s%A" inputString data
+        printTreeForm(inputString + "   ") leftNode
+
 [<EntryPoint>]
 let main args = 
     let rec treeNodeCount () = 
@@ -68,6 +82,12 @@ let main args =
     printf "Вывод в отсортированном виде : "
     printSorted firstTree
     printfn ""
+
+    printfn "Вывод в виде дерева : "
+    printTreeForm "" firstTree
+    printfn ""
+
+
 
     let charsCount = foldTree firstTree
     printfn "Cуммарная длина строк : %i" charsCount
